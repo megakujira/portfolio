@@ -201,3 +201,54 @@ if (snsMenuButton && snsMenuList) {
         }
     });
 }
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.querySelector('.hamburger-morph');
+    const nav = document.querySelector('.nav-morph');
+
+    if (!hamburger || !nav) return;
+
+    // メニュー開閉
+    const toggleMenu = (isOpen) => {
+        hamburger.classList.toggle('active', isOpen);
+        nav.classList.toggle('active', isOpen);
+
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        nav.setAttribute('aria-hidden', String(!isOpen));
+        nav.inert = !isOpen;
+
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
+
+    hamburger.addEventListener('click', () => {
+        const isOpen = hamburger.getAttribute('aria-expanded') !== 'true';
+        toggleMenu(isOpen);
+    });
+
+    // メニュー内のリンクをクリックしたら閉じる
+    const menuLinks = nav.querySelectorAll('a');
+
+    menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            toggleMenu(false);
+        });
+    });
+
+    // Escapeキーで閉じる
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' &&
+            hamburger.getAttribute('aria-expanded') === 'true') {
+            toggleMenu(false);
+            hamburger.focus();
+        }
+    });
+
+    // PCサイズに戻したときもメニューを閉じる
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+            toggleMenu(false);
+        }
+    });
+
+});

@@ -37,7 +37,6 @@
                 <a href="#works">制作物</a>
                 <a href="#skills">技術</a>
 
-
                 <div class="sns-menu">
                     <button
                         class="sns-menu-button"
@@ -50,33 +49,92 @@
                     </button>
 
                     <div class="sns-menu-list" id="sns-menu-list">
-                        <a
-                            href="https://github.com/megakujira"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="profile-github"
-                            aria-label="GitHubプロフィールを開く"
-                            >
-                            <img
-                                src="images/github.svg"
-                                alt="GitHub"
-                                class="profile-github-icon"
-                            >
-                        </a>
-                        <a 
-                            href="https://x.com/megakujira2ad?s=11&t=vTY3xteoxERWoDRNhlZJJQ"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="profile-x"
-                            aria-label="Xプロフィールを開く"
-                            >
-                            <img
-                                src="images/x.svg"
-                                alt="X"
-                                class="profile-x-icon"
-                            >
-                        </a>
+                            <a href="https://github.com/megakujira"
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHubプロフィールを開く">
+                                <img src="images/github.svg"
+                                    alt="GitHub"
+                                    class="profile-github-icon">
+                            </a>
+
+                            <a href="https://x.com/megakujira2ad?s=11&t=vTY3xteoxERWoDRNhlZJJQ"
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label="Xプロフィールを開く">
+                                <img src="images/x.svg"
+                                    alt="X"
+                                    class="profile-x-icon">
+                            </a>
                     </div>
+                </div>
+            </nav>
+
+            <!-- スマホ専用ハンバーガーボタン -->
+            <button
+                class="hamburger-morph"
+                aria-label="メニュー"
+                aria-controls="morph-menu"
+                aria-expanded="false">
+                <svg class="hamburger-morph__icon"
+                    width="48" height="48" viewBox="0 0 100 100">
+                    <path class="hamburger-morph__line"
+                        d="M 20,29 H 80 C 80,29 94.5,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058" />
+                    <path class="hamburger-morph__line"
+                        d="M 20,50 H 80" />
+                    <path class="hamburger-morph__line"
+                        d="M 20,71 H 80 C 80,71 94.5,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942" />
+                </svg>
+            </button>
+
+            <!-- スマホ専用メニュー -->
+            <nav class="nav-morph" id="morph-menu" aria-hidden="true" inert>
+                <div class="nav-morph__wrapper">
+                    <ul class="nav-morph__list">
+                        <li class="nav-morph__item">
+                            <a href="#" class="nav-morph__link">
+                                <span class="nav-morph__text">ポートフォリオ</span>
+                                <span class="nav-morph__hover">ポートフォリオ</span>
+                            </a>
+                        </li>
+                        <li class="nav-morph__item">
+                            <a href="#profile" class="nav-morph__link">
+                                <span class="nav-morph__text">自己紹介</span>
+                                <span class="nav-morph__hover">自己紹介</span>
+                            </a>
+                        </li>
+                        <li class="nav-morph__item">
+                            <a href="#works" class="nav-morph__link">
+                                <span class="nav-morph__text">制作物</span>
+                                <span class="nav-morph__hover">制作物</span>
+                            </a>
+                        </li>
+                        <li class="nav-morph__item nav-morph__sns">
+                            <a
+                                href="https://github.com/megakujira"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="GitHubプロフィールを開く"
+                            >
+                                <img
+                                    src="images/github.svg"
+                                    alt="GitHub"
+                                    class="profile-github-icon"
+                                >
+                            </a>
+
+                            <a
+                                href="https://x.com/megakujira2ad?s=11&t=vTY3xteoxERWoDRNhlZJJQ"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Xプロフィールを開く"
+                            >
+                                <img
+                                    src="images/x.svg"
+                                    alt="X"
+                                    class="profile-x-icon"
+                                >
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </nav>
         </header>

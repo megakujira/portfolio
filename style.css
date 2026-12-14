@@ -120,10 +120,12 @@ navigation
 }
 
 /* SNSメニュー */
-.sns-menu {
+.navigation .sns-menu {
     position: relative;
     display: flex;
     align-items: center;
+    flex: 0 0 180px;
+    justify-content: center;
 }
 
 .sns-menu-button {
@@ -142,18 +144,28 @@ navigation
     margin: 5px 0;
 }
 
-.sns-menu-list {
-    margin-right: 40px;
+
+
+.navigation .sns-menu-list {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 30px;
+    margin: 0;
 }
 
-/* SNSリンクにはナビ共通の設定を適用しない */
 .navigation .sns-menu-list a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex: none;
+    width: auto;
     height: auto;
-    white-space: nowrap;
+}
+
+.navigation .sns-menu-list img {
+    display: block;
+    filter: invert(1);
 }
 
 /* SNSリンクの区切り線を消す */
@@ -175,6 +187,11 @@ navigation
 .profile-x-icon {
     width: 22px;
     height: 22px;
+}
+
+.hamburger-morph,
+.nav-morph {
+    display: none;
 }
 
 /*=========================
@@ -604,66 +621,184 @@ FOOTER
        NAVIGATION
     ========================= */
 
-    .sns-menu {
-        position: relative;
-        display: flex;
-        align-items: center;
-        margin-right: 15px;
+    /* PC用ナビゲーションを非表示 */
+    .navigation > a,
+    .navigation .sns-menu {
+        display: none;
     }
 
-    /* メニューボタン */
-    .sns-menu-button {
-        margin-right: 0;
+    .navigation {
         display: block;
-        position: relative;
-        z-index: 2;
     }
 
-    /* SNSメニュー */
-    .sns-menu-list {
-        position: absolute;
-        top: 100%;
-        right: 50%;
-
-        margin-right: 0;
-
-        width: 60px;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 25px;
-
-        transform: translate(50%, 0) scaleY(0);
-        transform-origin: top;
+    /* ハンバーガーボタン */
+    .hamburger-morph {
+        display: block;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
     }
 
-    .navigation.scrolled .sns-menu-list {
-        background: #222;
-        transition: background-color 0.3s ease;
+    .hamburger-morph__icon {
+        width: 100%;
+        height: 100%;
     }
 
-    .sns-menu-list.open {
-        margin-top: 10px;
-        min-width: 70px;
-        height: 90px;
-        opacity: 1;
-        transform: translate(50%, 0) scaleY(1);
+    .hamburger-morph__line {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 6;
+        stroke-dasharray: 60 207;
+        transition:
+            stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+            stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hamburger-morph__line:nth-child(2) {
+        stroke-dasharray: 60 60;
+    }
+
+    .hamburger-morph.active .hamburger-morph__line:nth-child(1) {
+        stroke-dasharray: 90 207;
+        stroke-dashoffset: -134;
+    }
+
+    .hamburger-morph.active .hamburger-morph__line:nth-child(2) {
+        stroke-dasharray: 1 60;
+        stroke-dashoffset: -30;
+    }
+
+    .hamburger-morph.active .hamburger-morph__line:nth-child(3) {
+        stroke-dasharray: 90 207;
+        stroke-dashoffset: -134;
+    }
+
+    /* 全画面メニュー */
+    .nav-morph {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        background: rgba(29, 29, 31, 0.98);
+        clip-path: circle(0% at calc(100% - 44px) 44px);
+        transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 900;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .nav-morph.active {
+        clip-path: circle(150% at calc(100% - 44px) 44px);
+        visibility: visible;
         pointer-events: auto;
     }
 
-    /* アイコンの表示 */
-    .sns-menu-list a {
-        opacity: 0;
-        transform: translateY(-8px);
-        transition:
-            opacity 0.25s ease 0.15s,
-            transform 0.25s ease 0.15s;
+    .nav-morph__wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
     }
 
-    .sns-menu-list.open a {
+    .nav-morph__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        text-align: center;
+    }
+
+    .nav-morph__item {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .nav-morph.active .nav-morph__item {
         opacity: 1;
         transform: translateY(0);
+    }
+
+    .nav-morph.active .nav-morph__item:nth-child(1) {
+        transition-delay: 0.3s;
+    }
+
+    .nav-morph.active .nav-morph__item:nth-child(2) {
+        transition-delay: 0.4s;
+    }
+
+    .nav-morph.active .nav-morph__item:nth-child(3) {
+        transition-delay: 0.5s;
+    }
+
+    .nav-morph.active .nav-morph__item:nth-child(4) {
+        transition-delay: 0.6s;
+    }
+
+    .nav-morph__link {
+        position: relative;
+        display: inline-block;
+        padding: 20px;
+        font-size: 28px;
+        color: #fff;
+        text-decoration: none;
+        overflow: hidden;
+    }
+
+    .nav-morph__text,
+    .nav-morph__hover {
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    .nav-morph__hover {
+        display: none;
+    }
+
+    .nav-morph__link:hover .nav-morph__text {
+        transform: translateY(-20%);
+    }
+
+    .nav-morph__link:hover .nav-morph__hover {
+        transform: translateY(-20%);
+    }
+
+    /* SNSリンク */
+    .nav-morph__sns {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        margin-top: 20px;
+    }
+
+    .nav-morph__sns a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-morph__sns img {
+        filter: invert(1);
+    }
+
+    .nav-morph__sns .profile-github-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .nav-morph__sns .profile-x-icon {
+        width: 22px;
+        height: 22px;
     }
 
     /* =========================
