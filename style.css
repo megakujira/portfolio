@@ -616,7 +616,10 @@ FOOTER
 }
 
 @media screen and (max-width: 767px) {
-
+    body {
+        outline: 5px solid red !important;
+    }
+}
     /* =========================
        NAVIGATION
     ========================= */
